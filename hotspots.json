@@ -1,0 +1,189 @@
+{
+  "hotspots": [
+
+
+    {
+      "id": "Sour Mouse Logo/Sign",
+      "type": "photo",
+      "title": "Sour Mouse Logo/Sign",
+      "x": 0.767, "y": 0.961,
+      "modes": ["before", "regular"],
+      "file": "assets/images/IMG_8170.JPG",
+      "caption": "[Add caption.]"
+    },
+
+    {
+      "id": "The South Wall",
+      "type": "photo",
+      "title": "The South Wall",
+      "x": 0.350, "y": 0.960,
+      "modes": ["before", "regular"],
+      "file": "assets/images/IMG_8169.JPG",
+      "caption": "The south facing wall of the venue."
+    },
+
+
+
+    {
+      "id": "Pool Plauqe",
+      "type": "photo",
+      "title": "American Poolplayers Association (APA) Plaque",
+      "x": 0.200, "y": 0.960,
+      "modes": ["before", "regular"],
+      "file": "assets/images/IMG_8173.JPG",
+      "caption": "A plaque showing the winners of the 2022 summer session south division. "
+    },
+
+
+    {
+      "id": "Corner Booths",
+      "type": "photo",
+      "title": "Table Booths",
+      "x": 0.090, "y": 0.910,
+      "modes": ["before", "regular"],
+      "file": "assets/images/IMG_8172.JPG",
+      "caption": "A table booth with hanging lights and local art on the walls."
+    },
+
+
+    {
+      "id": "Corner Booths",
+      "type": "photo",
+      "title": "Table Booths",
+      "x": 0.460, "y": 0.838,
+      "modes": ["before", "regular"],
+      "file": "assets/images/BoothsWide.JPG",
+      "caption": ""
+    },
+
+
+    {
+      "id": "Row of tables",
+      "type": "photo",
+      "title": "Rows of Tables",
+      "x": 0.490, "y": 0.800,
+      "modes": ["before", "regular"],
+      "file": "assets/images/TableTennisCurtains.JPG",
+      "caption": ""
+    },
+
+
+    {
+      "id": "Foosball Tables",
+      "type": "photo",
+      "title": "Foosball Tables",
+      "x": 0.830, "y": 0.590,
+      "modes": ["before", "regular"],
+      "file": "assets/images/FoosBall.JPG",
+      "caption": ""
+    },
+
+
+    {
+      "id": "The Bar",
+      "type": "photo",
+      "title": "The Bar",
+      "x": 0.820, "y": 0.440,
+      "modes": ["before", "regular"],
+      "file": "assets/images/BAR.JPG",
+      "caption": ""
+    },
+
+
+    {
+      "id": "The North Facing Wall",
+      "type": "photo",
+      "title": "The North Facing Wall",
+      "x": 0.200, "y": 0.200,
+      "modes": ["before", "regular"],
+      "file": "assets/images/IMG_8177.JPG",
+      "caption": ""
+    },
+
+
+    {
+      "id": "Stairs Leading to the Entrance",
+      "type": "photo",
+      "title": "The Stair Entrance",
+      "x": 0.770, "y": 0.580,
+      "modes": ["before", "regular"],
+      "file": "assets/images/StairEntrance.JPG",
+      "caption": "When you enter the front door, this is the first thing you see."
+    },
+
+
+    {
+      "id": "The Main Mural",
+      "type": "photo",
+      "title": "The Main Mural",
+      "x": 0.150, "y": 0.450,
+      "modes": ["before", "regular"],
+      "file": "assets/images/MainMural.JPG",
+      "caption": ""
+    },
+
+    {
+      "id": "East facing view",
+      "type": "photo",
+      "title": "East Facing View",
+      "x": 0.320, "y": 0.470,
+      "modes": ["before", "regular"],
+      "file": "assets/images/MainWide.JPG",
+      "caption": ""
+    },
+
+
+
+
+    {
+      "id": "ambient crowd",
+      "type": "music",
+      "title": "Ambient Noise of the Crowd",
+      "x": 0.470, "y": 0.450,
+      "modes": ["before"],
+      "file": "assets/sounds/SourMouse2.m4a",
+      "caption": ""
+    },
+
+
+
+    {
+      "id": "The Stage",
+      "type": "photo",
+      "title": "The Stage",
+      "x": 0.520, "y": 0.100,
+      "modes": ["before"],
+      "file": "assets/images/IMG_8188.JPG",
+      "caption": ""
+    },
+
+
+
+    {
+      "id": "The Stage",
+      "type": "photo",
+      "title": "The Performance",
+      "x": 0.560, "y": 0.100,
+      "modes": ["during"],
+      "file": "assets/images/IMG_8187.JPG",
+      "caption": ""
+    },
+
+
+    {
+      "id": "The performance video",
+      "type": "video",
+      "title": "The Performance",
+      "x": 0.590, "y": 0.200,
+      "modes": ["during"],
+      "file": "assets/vids/IMG_8186.MOV",
+      "caption": "Matt Jinn & Eila performing 'Midnight Logic'"
+    }
+ 
+
+
+
+
+
+  ]
+}

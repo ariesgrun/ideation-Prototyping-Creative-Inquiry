@@ -1,0 +1,40 @@
+  "hotspots": [
+    {
+      "id": "photo-template",
+      "type": "photo",
+      "title": "[Photo title]",
+      "x": 0.25, "y": 0.5,
+      "file": "assets/photos/[filename].jpg",
+      "caption": "[Add caption.]"
+    },
+    {
+      "id": "music-template",
+      "type": "music",
+      "title": "[Music title]",
+      "x": 0.5, "y": 0.5,
+      "modes": ["before", "during", "regular"],
+      "file": "assets/sounds/[filename].mp3",
+      "caption": "[Add: performer, date, what was happening in the room.]"
+    },
+    {
+      "id": "note-template",
+      "type": "note",
+      "title": "[Note title]",
+      "x": 0.75, "y": 0.5,
+      "caption": "[Add your observation.]"
+    },
+
+
+    {
+      "id": "video-template",
+      "type": "video",
+      "title": "[Video title]",
+      "x": 0.5, "y": 0.5,
+      "modes": ["during"],
+      "file": "assets/vids/IMG_8186.MOV",
+      "caption": "Matt Jinn & Eila performing 'Midnight Logic' "
+    }
+
+ ]
+}
+/////////////FOR SOME REASON YOU CANT MAKE COMMENTS ON JSON FILES

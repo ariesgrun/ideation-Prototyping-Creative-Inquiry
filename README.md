@@ -1,1 +1,2 @@
 # ideation-Prototyping-Creative-Inquiry
+[project process documentation](https://wp.nyu.edu/tandonschoolofengineering-lb_process_documentation_site/creative-inquiry-phase-5-develop-prototype-what-has-potential/)
