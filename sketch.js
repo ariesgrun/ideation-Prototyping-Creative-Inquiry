@@ -5,6 +5,7 @@
 //   click a dot     = open a photo, video or music clip in the side panel
 //   1, 2, 3         = before the show / during the show / regular hours
 //   H               = heat map on/off
+//   A               = show the whole heat map in the dark (not just under the flashlight)
 //   F               = lights on/off
 //   E               = coord mode (shows x and y pos)
 //   Esc             = close the side panel
@@ -39,6 +40,7 @@ let modeNames  = ["before", "during", "regular"];
 let modeLabels = ["Before the show", "During the show", "Regular hours"];
 
 let heatOn = true;
+let fullHeat = false;       // true = the whole heat map shows, even in the dark room
 let lightsOn = true;
 let editMode = false;
 let selected = null;        // the hotspot that is open in the side panel
@@ -56,6 +58,7 @@ let fadeRegular = 0;
 let flashlightSize = 100;   // size of the light around the cursor
 let revealFade = 40;        // hotspots fade in over this many pixels at the flashlight's edge
 let darkLayer; // to overlay to act as the darkness (just use opacity)
+let heatLayer; // heat maps are drawn here first, then cut down to the flashlight
 
 
 // =====================================================
@@ -95,6 +98,7 @@ function setup() {
   }
 
   darkLayer = createGraphics(planW, planH);
+  heatLayer = createGraphics(planW, planH);
 }
 
 
@@ -170,9 +174,30 @@ function targetFade(name) {
 }
 
 function drawHeat() {
+  heatLayer.clear();
   drawOneHeatMap(heatBefore, fadeBefore);
   drawOneHeatMap(heatDuring, fadeDuring);
   drawOneHeatMap(heatRegular, fadeRegular);
+
+  // in the dark room, keep the heat map only inside the flashlight
+  if (lightsOn && editMode == false && fullHeat == false) {
+    let mx = mouseX - planX;
+    let my = mouseY - planY;
+    let inner = flashlightSize / 2;
+    let outer = inner + revealFade;
+
+    let ctx = heatLayer.drawingContext;
+    ctx.save();
+    ctx.globalCompositeOperation = "destination-in";   // keep only what's under the shape below
+    let glow = ctx.createRadialGradient(mx, my, inner, mx, my, outer);
+    glow.addColorStop(0, "rgba(0, 0, 0, 1)");
+    glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, planW, planH);
+    ctx.restore();
+  }
+
+  image(heatLayer, 0, 0);
 }
 
 function drawOneHeatMap(img, amount) {
@@ -180,9 +205,9 @@ function drawOneHeatMap(img, amount) {
   if (amount < 1 || img.width <= 1) {
     return;
   }
-  tint(255, amount);
-  image(img, 0, 0, planW, planH);
-  noTint();
+  heatLayer.tint(255, amount);
+  heatLayer.image(img, 0, 0, planW, planH);
+  heatLayer.noTint();
 }
 
 
@@ -408,6 +433,24 @@ function drawPanel() {
       textSize(12);
       text(types[i], x + 18, ly);
     }
+
+    // heat map legend, next to the type legend
+    let heatX = x + 130;
+    let heatLevels = ["low", "medium", "high"];
+    let heatColors = [color(250, 240, 190), color(250, 175, 110), color(195, 75, 70)];
+    for (let i = 0; i < heatLevels.length; i++) {
+      let ly = panelY + panelH - 95 + i * 24;
+      fill(heatColors[i]);
+      rect(heatX, ly + 2, 16, 10, 3);
+      fill(180);
+      textSize(12);
+      text(heatLevels[i] + " heat", heatX + 24, ly);
+    }
+    if (heatOn == false) {
+      fill(110);
+      textSize(11);
+      text("(heat map off: H)", heatX, panelY + panelH - 117);
+    }
     return;
   }
 
@@ -559,7 +602,7 @@ function drawMusicBox(h, x, y, w, boxH) {
 function drawHelpText() {
   fill(110);
   textSize(11);
-  text("1 / 2 / 3  time   H  heat on/off     F  lights on/off     E  coords     Esc  close",
+  text("1 / 2 / 3  time   H  heat on/off     A  full heat map     F  lights on/off     E  coords     Esc  close",
        planX, height - 40);
 }
 
@@ -623,6 +666,7 @@ function keyPressed() {
   if (key == "2") changeMode("during");
   if (key == "3") changeMode("regular");
   if (key == "h" || key == "H") heatOn = !heatOn;
+  if (key == "a" || key == "A") fullHeat = !fullHeat;
   if (key == "f" || key == "F") lightsOn = !lightsOn;
   if (key == "e" || key == "E") editMode = !editMode;
   if (keyCode == ESCAPE) {
